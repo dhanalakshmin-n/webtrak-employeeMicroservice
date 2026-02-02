@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: employee-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/webtrak
+    username: postgres
+    password: 12345
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        default_schema: employee_schema
+  flyway:
+    enabled: true
+    schemas: employee_schema
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+
+server:
+  port: 8082
+
+# Profile picture upload directory (relative to app or absolute path)
+profile:
+  upload-dir: uploads/profiles
+
+# Leave: auto-approve manager step; monthly +3 days on 1st at 12 AM
+leave:
+  auto-approve:
+    interval-ms: 60000
+  # Cron: 1st of every month at 00:00 (12 AM). Default: 0 0 0 1 * ?
+  monthly-cron: "0 0 0 1 * ?"
+
+# JWT validation (same secret as authorization-service for now)
+jwt:
+  secret: webtrak-auth-secret-change-in-production-min-256-bits
+
+# Authorization service for validate token / user info
+auth-service:
+  base-url: http://localhost:8081
+
+# Admin service for allocations/projects (manager's managed projects)
+admin-service:
+  base-url: http://localhost:8083
